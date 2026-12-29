@@ -1,0 +1,1444 @@
+{
+  "tabelas": [
+    {
+      "nome": "mapa_rede_audit_logs",
+      "rls": true,
+      "acl": "{postgres=arwdDxt/postgres,mapa_rede_api=ar/postgres}"
+    },
+    {
+      "nome": "mapa_rede_audit_logs_id_seq",
+      "rls": false,
+      "acl": "{postgres=rwU/postgres,mapa_rede_api=U/postgres}"
+    },
+    {
+      "nome": "mapa_rede_authorized_users",
+      "rls": true,
+      "acl": "{postgres=arwdDxt/postgres,mapa_rede_api=arw/postgres}"
+    },
+    {
+      "nome": "mapa_rede_cabos",
+      "rls": true,
+      "acl": "{postgres=arwdDxt/postgres,mapa_rede_api=arwd/postgres}"
+    },
+    {
+      "nome": "mapa_rede_elementos",
+      "rls": true,
+      "acl": "{postgres=arwdDxt/postgres,mapa_rede_api=arwd/postgres}"
+    },
+    {
+      "nome": "mapa_rede_ligacao_pontas",
+      "rls": true,
+      "acl": "{postgres=arwdDxt/postgres,mapa_rede_api=ard/postgres}"
+    },
+    {
+      "nome": "mapa_rede_ligacoes",
+      "rls": true,
+      "acl": "{postgres=arwdDxt/postgres,mapa_rede_api=arwd/postgres}"
+    },
+    {
+      "nome": "mapa_rede_locais",
+      "rls": true,
+      "acl": "{postgres=arwdDxt/postgres,mapa_rede_api=arwd/postgres}"
+    },
+    {
+      "nome": "mapa_rede_medicoes",
+      "rls": true,
+      "acl": "{postgres=arwdDxt/postgres,mapa_rede_api=ar/postgres}"
+    },
+    {
+      "nome": "mapa_rede_ordens_servico",
+      "rls": true,
+      "acl": "{postgres=arwdDxt/postgres,mapa_rede_api=arw/postgres}"
+    },
+    {
+      "nome": "mapa_rede_ordens_servico_numero_seq",
+      "rls": false,
+      "acl": "{postgres=rwU/postgres,mapa_rede_api=U/postgres}"
+    },
+    {
+      "nome": "mapa_rede_portas",
+      "rls": true,
+      "acl": "{postgres=arwdDxt/postgres,mapa_rede_api=arwd/postgres}"
+    }
+  ],
+  "colunas": [
+    {
+      "nome": "mapa_rede_audit_logs.acao",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_audit_logs.actor_id",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_audit_logs.created_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_audit_logs.dados",
+      "tipo": "jsonb",
+      "nulo": "NO",
+      "padrao": "'{}'::jsonb"
+    },
+    {
+      "nome": "mapa_rede_audit_logs.entidade",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_audit_logs.entidade_id",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_audit_logs.id",
+      "tipo": "bigint",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_authorized_users.auth_user_id",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_authorized_users.created_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_authorized_users.created_by",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_authorized_users.email",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_authorized_users.empresa",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_authorized_users.id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": "gen_random_uuid()"
+    },
+    {
+      "nome": "mapa_rede_authorized_users.is_active",
+      "tipo": "boolean",
+      "nulo": "NO",
+      "padrao": "true"
+    },
+    {
+      "nome": "mapa_rede_authorized_users.nome",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_authorized_users.papel",
+      "tipo": "USER-DEFINED",
+      "nulo": "NO",
+      "padrao": "'leitor'::mapa_rede_papel"
+    },
+    {
+      "nome": "mapa_rede_authorized_users.updated_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_authorized_users.version",
+      "tipo": "integer",
+      "nulo": "NO",
+      "padrao": "1"
+    },
+    {
+      "nome": "mapa_rede_cabos.codigo",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_cabos.comprimento_m",
+      "tipo": "numeric",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_cabos.created_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_cabos.created_by",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_cabos.fabricante",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_cabos.id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": "gen_random_uuid()"
+    },
+    {
+      "nome": "mapa_rede_cabos.meio",
+      "tipo": "USER-DEFINED",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_cabos.num_fibras",
+      "tipo": "smallint",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_cabos.observacoes",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_cabos.ordem_servico_id",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_cabos.situacao",
+      "tipo": "USER-DEFINED",
+      "nulo": "NO",
+      "padrao": "'ativo'::mapa_rede_situacao"
+    },
+    {
+      "nome": "mapa_rede_cabos.updated_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_cabos.uso",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": "'horizontal'::text"
+    },
+    {
+      "nome": "mapa_rede_cabos.version",
+      "tipo": "integer",
+      "nulo": "NO",
+      "padrao": "1"
+    },
+    {
+      "nome": "mapa_rede_elementos.codigo",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_elementos.created_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_elementos.created_by",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_elementos.fabricante",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_elementos.id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": "gen_random_uuid()"
+    },
+    {
+      "nome": "mapa_rede_elementos.local_id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_elementos.modelo",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_elementos.nome",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_elementos.observacoes",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_elementos.ordem_servico_id",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_elementos.parent_id",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_elementos.posicao_u",
+      "tipo": "smallint",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_elementos.qr_token",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": "replace((gen_random_uuid())::text, '-'::text, ''::text)"
+    },
+    {
+      "nome": "mapa_rede_elementos.situacao",
+      "tipo": "USER-DEFINED",
+      "nulo": "NO",
+      "padrao": "'ativo'::mapa_rede_situacao"
+    },
+    {
+      "nome": "mapa_rede_elementos.tipo",
+      "tipo": "USER-DEFINED",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_elementos.updated_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_elementos.updated_by",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_elementos.version",
+      "tipo": "integer",
+      "nulo": "NO",
+      "padrao": "1"
+    },
+    {
+      "nome": "mapa_rede_ligacao_pontas.categoria",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacao_pontas.ligacao_id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacao_pontas.porta_id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacoes.cabo_id",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacoes.comprimento_m",
+      "tipo": "numeric",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacoes.created_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_ligacoes.created_by",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacoes.fibra_numero",
+      "tipo": "smallint",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacoes.id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": "gen_random_uuid()"
+    },
+    {
+      "nome": "mapa_rede_ligacoes.observacoes",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacoes.ordem_servico_id",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacoes.perda_medida_db",
+      "tipo": "numeric",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacoes.porta_a_id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacoes.porta_b_id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacoes.situacao",
+      "tipo": "USER-DEFINED",
+      "nulo": "NO",
+      "padrao": "'ativo'::mapa_rede_situacao"
+    },
+    {
+      "nome": "mapa_rede_ligacoes.tipo",
+      "tipo": "USER-DEFINED",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacoes.updated_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_ligacoes.updated_by",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ligacoes.version",
+      "tipo": "integer",
+      "nulo": "NO",
+      "padrao": "1"
+    },
+    {
+      "nome": "mapa_rede_locais.codigo",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_locais.created_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_locais.created_by",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_locais.id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": "gen_random_uuid()"
+    },
+    {
+      "nome": "mapa_rede_locais.nome",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_locais.observacoes",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_locais.parent_id",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_locais.tipo",
+      "tipo": "USER-DEFINED",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_locais.updated_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_locais.version",
+      "tipo": "integer",
+      "nulo": "NO",
+      "padrao": "1"
+    },
+    {
+      "nome": "mapa_rede_medicoes.comprimento_m",
+      "tipo": "numeric",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_medicoes.comprimento_onda_nm",
+      "tipo": "smallint",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_medicoes.created_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_medicoes.equipamento",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_medicoes.id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": "gen_random_uuid()"
+    },
+    {
+      "nome": "mapa_rede_medicoes.medido_em",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_medicoes.medido_por",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_medicoes.observacoes",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_medicoes.ordem_servico_id",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_medicoes.perda_db",
+      "tipo": "numeric",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_medicoes.porta_destino_id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_medicoes.porta_origem_id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_medicoes.resultado",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": "'informativo'::text"
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.created_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.criado_por",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.descricao",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.empresa_executora",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": "gen_random_uuid()"
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.numero",
+      "tipo": "bigint",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.responsavel_id",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.status",
+      "tipo": "USER-DEFINED",
+      "nulo": "NO",
+      "padrao": "'aberta'::mapa_rede_status_os"
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.titulo",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.updated_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.validado_em",
+      "tipo": "timestamp with time zone",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.validado_por",
+      "tipo": "uuid",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.version",
+      "tipo": "integer",
+      "nulo": "NO",
+      "padrao": "1"
+    },
+    {
+      "nome": "mapa_rede_portas.conector",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_portas.created_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_portas.elemento_id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_portas.id",
+      "tipo": "uuid",
+      "nulo": "NO",
+      "padrao": "gen_random_uuid()"
+    },
+    {
+      "nome": "mapa_rede_portas.lado",
+      "tipo": "text",
+      "nulo": "NO",
+      "padrao": "'unico'::text"
+    },
+    {
+      "nome": "mapa_rede_portas.meio",
+      "tipo": "USER-DEFINED",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_portas.numero",
+      "tipo": "smallint",
+      "nulo": "NO",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_portas.observacoes",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_portas.rotulo",
+      "tipo": "text",
+      "nulo": "YES",
+      "padrao": ""
+    },
+    {
+      "nome": "mapa_rede_portas.updated_at",
+      "tipo": "timestamp with time zone",
+      "nulo": "NO",
+      "padrao": "now()"
+    },
+    {
+      "nome": "mapa_rede_portas.version",
+      "tipo": "integer",
+      "nulo": "NO",
+      "padrao": "1"
+    }
+  ],
+  "policies": [
+    {
+      "nome": "mapa_rede_audit_logs.mapa_rede_audit_logs_api",
+      "cmd": "ALL",
+      "papeis": "{mapa_rede_api}",
+      "usando": "true",
+      "checa": "true"
+    },
+    {
+      "nome": "mapa_rede_authorized_users.mapa_rede_authorized_users_api",
+      "cmd": "ALL",
+      "papeis": "{mapa_rede_api}",
+      "usando": "true",
+      "checa": "true"
+    },
+    {
+      "nome": "mapa_rede_cabos.mapa_rede_cabos_api",
+      "cmd": "ALL",
+      "papeis": "{mapa_rede_api}",
+      "usando": "true",
+      "checa": "true"
+    },
+    {
+      "nome": "mapa_rede_elementos.mapa_rede_elementos_api",
+      "cmd": "ALL",
+      "papeis": "{mapa_rede_api}",
+      "usando": "true",
+      "checa": "true"
+    },
+    {
+      "nome": "mapa_rede_ligacao_pontas.mapa_rede_ligacao_pontas_api",
+      "cmd": "ALL",
+      "papeis": "{mapa_rede_api}",
+      "usando": "true",
+      "checa": "true"
+    },
+    {
+      "nome": "mapa_rede_ligacoes.mapa_rede_ligacoes_api",
+      "cmd": "ALL",
+      "papeis": "{mapa_rede_api}",
+      "usando": "true",
+      "checa": "true"
+    },
+    {
+      "nome": "mapa_rede_locais.mapa_rede_locais_api",
+      "cmd": "ALL",
+      "papeis": "{mapa_rede_api}",
+      "usando": "true",
+      "checa": "true"
+    },
+    {
+      "nome": "mapa_rede_medicoes.mapa_rede_medicoes_api",
+      "cmd": "ALL",
+      "papeis": "{mapa_rede_api}",
+      "usando": "true",
+      "checa": "true"
+    },
+    {
+      "nome": "mapa_rede_ordens_servico.mapa_rede_ordens_servico_api",
+      "cmd": "ALL",
+      "papeis": "{mapa_rede_api}",
+      "usando": "true",
+      "checa": "true"
+    },
+    {
+      "nome": "mapa_rede_portas.mapa_rede_portas_api",
+      "cmd": "ALL",
+      "papeis": "{mapa_rede_api}",
+      "usando": "true",
+      "checa": "true"
+    }
+  ],
+  "triggers": [
+    {
+      "nome": "public.mapa_rede_audit_logs.mapa_rede_audit_logs_imutavel",
+      "def": "CREATE TRIGGER mapa_rede_audit_logs_imutavel BEFORE DELETE OR UPDATE ON public.mapa_rede_audit_logs FOR EACH ROW EXECUTE FUNCTION mapa_rede.forbid_audit_change()"
+    },
+    {
+      "nome": "public.mapa_rede_authorized_users.mapa_rede_authorized_users_last_admin",
+      "def": "CREATE TRIGGER mapa_rede_authorized_users_last_admin BEFORE DELETE OR UPDATE ON public.mapa_rede_authorized_users FOR EACH ROW EXECUTE FUNCTION mapa_rede.guard_last_admin()"
+    },
+    {
+      "nome": "public.mapa_rede_authorized_users.mapa_rede_authorized_users_version",
+      "def": "CREATE TRIGGER mapa_rede_authorized_users_version BEFORE UPDATE ON public.mapa_rede_authorized_users FOR EACH ROW EXECUTE FUNCTION mapa_rede.bump_version()"
+    },
+    {
+      "nome": "public.mapa_rede_cabos.mapa_rede_cabos_version",
+      "def": "CREATE TRIGGER mapa_rede_cabos_version BEFORE UPDATE ON public.mapa_rede_cabos FOR EACH ROW EXECUTE FUNCTION mapa_rede.bump_version()"
+    },
+    {
+      "nome": "public.mapa_rede_elementos.mapa_rede_elementos_ciclo",
+      "def": "CREATE TRIGGER mapa_rede_elementos_ciclo BEFORE INSERT OR UPDATE OF parent_id ON public.mapa_rede_elementos FOR EACH ROW EXECUTE FUNCTION mapa_rede.forbid_hierarchy_cycle()"
+    },
+    {
+      "nome": "public.mapa_rede_elementos.mapa_rede_elementos_version",
+      "def": "CREATE TRIGGER mapa_rede_elementos_version BEFORE UPDATE ON public.mapa_rede_elementos FOR EACH ROW EXECUTE FUNCTION mapa_rede.bump_version()"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes.mapa_rede_ligacoes_pontas",
+      "def": "CREATE TRIGGER mapa_rede_ligacoes_pontas AFTER INSERT OR DELETE OR UPDATE OF tipo, porta_a_id, porta_b_id, situacao ON public.mapa_rede_ligacoes FOR EACH ROW EXECUTE FUNCTION mapa_rede.sync_ligacao_pontas()"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes.mapa_rede_ligacoes_version",
+      "def": "CREATE TRIGGER mapa_rede_ligacoes_version BEFORE UPDATE ON public.mapa_rede_ligacoes FOR EACH ROW EXECUTE FUNCTION mapa_rede.bump_version()"
+    },
+    {
+      "nome": "public.mapa_rede_locais.mapa_rede_locais_ciclo",
+      "def": "CREATE TRIGGER mapa_rede_locais_ciclo BEFORE INSERT OR UPDATE OF parent_id ON public.mapa_rede_locais FOR EACH ROW EXECUTE FUNCTION mapa_rede.forbid_hierarchy_cycle()"
+    },
+    {
+      "nome": "public.mapa_rede_locais.mapa_rede_locais_version",
+      "def": "CREATE TRIGGER mapa_rede_locais_version BEFORE UPDATE ON public.mapa_rede_locais FOR EACH ROW EXECUTE FUNCTION mapa_rede.bump_version()"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico.mapa_rede_ordens_servico_version",
+      "def": "CREATE TRIGGER mapa_rede_ordens_servico_version BEFORE UPDATE ON public.mapa_rede_ordens_servico FOR EACH ROW EXECUTE FUNCTION mapa_rede.bump_version()"
+    },
+    {
+      "nome": "public.mapa_rede_portas.mapa_rede_portas_version",
+      "def": "CREATE TRIGGER mapa_rede_portas_version BEFORE UPDATE ON public.mapa_rede_portas FOR EACH ROW EXECUTE FUNCTION mapa_rede.bump_version()"
+    }
+  ],
+  "funcoes": [
+    {
+      "nome": "mapa_rede.bump_version()",
+      "corpo": "66761d0df79ca83ff4fcf82523415667",
+      "definer": false,
+      "acl": "{postgres=X/postgres,mapa_rede_api=X/postgres}"
+    },
+    {
+      "nome": "mapa_rede.forbid_audit_change()",
+      "corpo": "8c266d44e6e824aa932ebc349892136f",
+      "definer": false,
+      "acl": "{postgres=X/postgres,mapa_rede_api=X/postgres}"
+    },
+    {
+      "nome": "mapa_rede.forbid_hierarchy_cycle()",
+      "corpo": "0f80ed03beefda69ff283df0e7a1d615",
+      "definer": false,
+      "acl": "{postgres=X/postgres,mapa_rede_api=X/postgres}"
+    },
+    {
+      "nome": "mapa_rede.guard_last_admin()",
+      "corpo": "517745a3f49b038fa0550ce9956a2ee3",
+      "definer": false,
+      "acl": "{postgres=X/postgres,mapa_rede_api=X/postgres}"
+    },
+    {
+      "nome": "mapa_rede.is_normalized_email(p text)",
+      "corpo": "18207fdc85388d877a2b2dde81dacae7",
+      "definer": false,
+      "acl": "{postgres=X/postgres,mapa_rede_api=X/postgres}"
+    },
+    {
+      "nome": "mapa_rede.meio_classe(p mapa_rede_meio)",
+      "corpo": "b951aa1a4eff65a299b254f037f6fabc",
+      "definer": false,
+      "acl": "{postgres=X/postgres,mapa_rede_api=X/postgres}"
+    },
+    {
+      "nome": "mapa_rede.sync_ligacao_pontas()",
+      "corpo": "9fefc029a62e45a3d13bd3c571fa1afd",
+      "definer": false,
+      "acl": "{postgres=X/postgres,mapa_rede_api=X/postgres}"
+    },
+    {
+      "nome": "mapa_rede.touch_updated_at()",
+      "corpo": "2087ee763cae5a840d5f9851ac4e1eb8",
+      "definer": false,
+      "acl": "{postgres=X/postgres,mapa_rede_api=X/postgres}"
+    }
+  ],
+  "constraints": [
+    {
+      "nome": "public.mapa_rede_audit_logs_actor_fkey",
+      "def": "FOREIGN KEY (actor_id) REFERENCES mapa_rede_authorized_users(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_audit_logs_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "nome": "public.mapa_rede_authorized_users_auth_key",
+      "def": "UNIQUE (auth_user_id)"
+    },
+    {
+      "nome": "public.mapa_rede_authorized_users_created_by_fkey",
+      "def": "FOREIGN KEY (created_by) REFERENCES mapa_rede_authorized_users(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_authorized_users_email_chk",
+      "def": "CHECK (mapa_rede.is_normalized_email(email))"
+    },
+    {
+      "nome": "public.mapa_rede_authorized_users_email_key",
+      "def": "UNIQUE (email)"
+    },
+    {
+      "nome": "public.mapa_rede_authorized_users_nome_chk",
+      "def": "CHECK (((length(btrim(nome)) >= 1) AND (length(btrim(nome)) <= 160)))"
+    },
+    {
+      "nome": "public.mapa_rede_authorized_users_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "nome": "public.mapa_rede_cabos_codigo_chk",
+      "def": "CHECK ((codigo ~ '^[A-Z0-9][A-Z0-9._/-]{0,63}$'::text))"
+    },
+    {
+      "nome": "public.mapa_rede_cabos_codigo_key",
+      "def": "UNIQUE (codigo)"
+    },
+    {
+      "nome": "public.mapa_rede_cabos_comprimento_chk",
+      "def": "CHECK (((comprimento_m IS NULL) OR (comprimento_m >= (0)::numeric)))"
+    },
+    {
+      "nome": "public.mapa_rede_cabos_created_by_fkey",
+      "def": "FOREIGN KEY (created_by) REFERENCES mapa_rede_authorized_users(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_cabos_fibras_chk",
+      "def": "CHECK (((num_fibras IS NULL) OR ((num_fibras >= 1) AND (num_fibras <= 864))))"
+    },
+    {
+      "nome": "public.mapa_rede_cabos_os_fkey",
+      "def": "FOREIGN KEY (ordem_servico_id) REFERENCES mapa_rede_ordens_servico(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_cabos_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "nome": "public.mapa_rede_cabos_uso_chk",
+      "def": "CHECK ((uso = ANY (ARRAY['horizontal'::text, 'backbone'::text, 'externo'::text])))"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_codigo_chk",
+      "def": "CHECK ((codigo ~ '^[A-Z0-9][A-Z0-9._/-]{0,63}$'::text))"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_codigo_key",
+      "def": "UNIQUE (codigo)"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_created_by_fkey",
+      "def": "FOREIGN KEY (created_by) REFERENCES mapa_rede_authorized_users(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_local_fkey",
+      "def": "FOREIGN KEY (local_id) REFERENCES mapa_rede_locais(id) ON DELETE RESTRICT"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_nome_chk",
+      "def": "CHECK (((length(btrim(nome)) >= 1) AND (length(btrim(nome)) <= 160)))"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_os_fkey",
+      "def": "FOREIGN KEY (ordem_servico_id) REFERENCES mapa_rede_ordens_servico(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_parent_fkey",
+      "def": "FOREIGN KEY (parent_id) REFERENCES mapa_rede_elementos(id) ON DELETE RESTRICT"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_posicao_chk",
+      "def": "CHECK (((posicao_u IS NULL) OR ((posicao_u >= 1) AND (posicao_u <= 60))))"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_qr_chk",
+      "def": "CHECK ((qr_token ~ '^[a-f0-9]{32}$'::text))"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_qr_token_key",
+      "def": "UNIQUE (qr_token)"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_updated_by_fkey",
+      "def": "FOREIGN KEY (updated_by) REFERENCES mapa_rede_authorized_users(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_ligacao_pontas_categoria_chk",
+      "def": "CHECK ((categoria = ANY (ARRAY['externa'::text, 'interna'::text])))"
+    },
+    {
+      "nome": "public.mapa_rede_ligacao_pontas_ligacao_fkey",
+      "def": "FOREIGN KEY (ligacao_id) REFERENCES mapa_rede_ligacoes(id) ON DELETE CASCADE"
+    },
+    {
+      "nome": "public.mapa_rede_ligacao_pontas_pkey",
+      "def": "PRIMARY KEY (ligacao_id, porta_id)"
+    },
+    {
+      "nome": "public.mapa_rede_ligacao_pontas_porta_fkey",
+      "def": "FOREIGN KEY (porta_id) REFERENCES mapa_rede_portas(id) ON DELETE RESTRICT"
+    },
+    {
+      "nome": "public.mapa_rede_ligacao_pontas_porta_key",
+      "def": "UNIQUE (porta_id, categoria)"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_cabo_chk",
+      "def": "CHECK (((cabo_id IS NULL) OR (tipo = 'cabo'::mapa_rede_tipo_ligacao)))"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_cabo_fkey",
+      "def": "FOREIGN KEY (cabo_id) REFERENCES mapa_rede_cabos(id) ON DELETE RESTRICT"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_comprimento_chk",
+      "def": "CHECK (((comprimento_m IS NULL) OR (comprimento_m >= (0)::numeric)))"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_created_by_fkey",
+      "def": "FOREIGN KEY (created_by) REFERENCES mapa_rede_authorized_users(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_os_fkey",
+      "def": "FOREIGN KEY (ordem_servico_id) REFERENCES mapa_rede_ordens_servico(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_perda_chk",
+      "def": "CHECK (((perda_medida_db IS NULL) OR ((perda_medida_db >= (0)::numeric) AND (perda_medida_db <= (99)::numeric))))"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_porta_a_fkey",
+      "def": "FOREIGN KEY (porta_a_id) REFERENCES mapa_rede_portas(id) ON DELETE RESTRICT"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_porta_b_fkey",
+      "def": "FOREIGN KEY (porta_b_id) REFERENCES mapa_rede_portas(id) ON DELETE RESTRICT"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_portas_chk",
+      "def": "CHECK ((porta_a_id <> porta_b_id))"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_updated_by_fkey",
+      "def": "FOREIGN KEY (updated_by) REFERENCES mapa_rede_authorized_users(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_locais_codigo_chk",
+      "def": "CHECK ((codigo ~ '^[A-Z0-9][A-Z0-9._-]{0,31}$'::text))"
+    },
+    {
+      "nome": "public.mapa_rede_locais_codigo_key",
+      "def": "UNIQUE NULLS NOT DISTINCT (parent_id, codigo)"
+    },
+    {
+      "nome": "public.mapa_rede_locais_created_by_fkey",
+      "def": "FOREIGN KEY (created_by) REFERENCES mapa_rede_authorized_users(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_locais_nome_chk",
+      "def": "CHECK (((length(btrim(nome)) >= 1) AND (length(btrim(nome)) <= 160)))"
+    },
+    {
+      "nome": "public.mapa_rede_locais_parent_fkey",
+      "def": "FOREIGN KEY (parent_id) REFERENCES mapa_rede_locais(id) ON DELETE RESTRICT"
+    },
+    {
+      "nome": "public.mapa_rede_locais_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_destino_fkey",
+      "def": "FOREIGN KEY (porta_destino_id) REFERENCES mapa_rede_portas(id) ON DELETE RESTRICT"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_medido_por_fkey",
+      "def": "FOREIGN KEY (medido_por) REFERENCES mapa_rede_authorized_users(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_onda_chk",
+      "def": "CHECK (((comprimento_onda_nm IS NULL) OR (comprimento_onda_nm = ANY (ARRAY[850, 1300, 1310, 1490, 1550, 1625]))))"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_origem_fkey",
+      "def": "FOREIGN KEY (porta_origem_id) REFERENCES mapa_rede_portas(id) ON DELETE RESTRICT"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_os_fkey",
+      "def": "FOREIGN KEY (ordem_servico_id) REFERENCES mapa_rede_ordens_servico(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_perda_chk",
+      "def": "CHECK (((perda_db IS NULL) OR ((perda_db >= ('-10'::integer)::numeric) AND (perda_db <= (99)::numeric))))"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_resultado_chk",
+      "def": "CHECK ((resultado = ANY (ARRAY['aprovado'::text, 'reprovado'::text, 'informativo'::text])))"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico_criado_por_fkey",
+      "def": "FOREIGN KEY (criado_por) REFERENCES mapa_rede_authorized_users(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico_numero_key",
+      "def": "UNIQUE (numero)"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico_responsavel_fkey",
+      "def": "FOREIGN KEY (responsavel_id) REFERENCES mapa_rede_authorized_users(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico_titulo_chk",
+      "def": "CHECK (((length(btrim(titulo)) >= 1) AND (length(btrim(titulo)) <= 200)))"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico_validado_por_fkey",
+      "def": "FOREIGN KEY (validado_por) REFERENCES mapa_rede_authorized_users(id) ON DELETE SET NULL"
+    },
+    {
+      "nome": "public.mapa_rede_portas_elemento_fkey",
+      "def": "FOREIGN KEY (elemento_id) REFERENCES mapa_rede_elementos(id) ON DELETE CASCADE"
+    },
+    {
+      "nome": "public.mapa_rede_portas_lado_chk",
+      "def": "CHECK ((lado = ANY (ARRAY['frente'::text, 'traseira'::text, 'unico'::text])))"
+    },
+    {
+      "nome": "public.mapa_rede_portas_numero_chk",
+      "def": "CHECK (((numero >= 1) AND (numero <= 1024)))"
+    },
+    {
+      "nome": "public.mapa_rede_portas_numero_key",
+      "def": "UNIQUE (elemento_id, lado, numero)"
+    },
+    {
+      "nome": "public.mapa_rede_portas_pkey",
+      "def": "PRIMARY KEY (id)"
+    }
+  ],
+  "indices": [
+    {
+      "nome": "public.mapa_rede_audit_logs_actor_idx",
+      "def": "CREATE INDEX mapa_rede_audit_logs_actor_idx ON public.mapa_rede_audit_logs USING btree (actor_id)"
+    },
+    {
+      "nome": "public.mapa_rede_audit_logs_entidade_idx",
+      "def": "CREATE INDEX mapa_rede_audit_logs_entidade_idx ON public.mapa_rede_audit_logs USING btree (entidade, entidade_id, created_at DESC)"
+    },
+    {
+      "nome": "public.mapa_rede_audit_logs_pkey",
+      "def": "CREATE UNIQUE INDEX mapa_rede_audit_logs_pkey ON public.mapa_rede_audit_logs USING btree (id)"
+    },
+    {
+      "nome": "public.mapa_rede_authorized_users_auth_key",
+      "def": "CREATE UNIQUE INDEX mapa_rede_authorized_users_auth_key ON public.mapa_rede_authorized_users USING btree (auth_user_id)"
+    },
+    {
+      "nome": "public.mapa_rede_authorized_users_created_by_idx",
+      "def": "CREATE INDEX mapa_rede_authorized_users_created_by_idx ON public.mapa_rede_authorized_users USING btree (created_by)"
+    },
+    {
+      "nome": "public.mapa_rede_authorized_users_email_key",
+      "def": "CREATE UNIQUE INDEX mapa_rede_authorized_users_email_key ON public.mapa_rede_authorized_users USING btree (email)"
+    },
+    {
+      "nome": "public.mapa_rede_authorized_users_pkey",
+      "def": "CREATE UNIQUE INDEX mapa_rede_authorized_users_pkey ON public.mapa_rede_authorized_users USING btree (id)"
+    },
+    {
+      "nome": "public.mapa_rede_cabos_codigo_key",
+      "def": "CREATE UNIQUE INDEX mapa_rede_cabos_codigo_key ON public.mapa_rede_cabos USING btree (codigo)"
+    },
+    {
+      "nome": "public.mapa_rede_cabos_created_by_idx",
+      "def": "CREATE INDEX mapa_rede_cabos_created_by_idx ON public.mapa_rede_cabos USING btree (created_by)"
+    },
+    {
+      "nome": "public.mapa_rede_cabos_os_idx",
+      "def": "CREATE INDEX mapa_rede_cabos_os_idx ON public.mapa_rede_cabos USING btree (ordem_servico_id)"
+    },
+    {
+      "nome": "public.mapa_rede_cabos_pkey",
+      "def": "CREATE UNIQUE INDEX mapa_rede_cabos_pkey ON public.mapa_rede_cabos USING btree (id)"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_codigo_key",
+      "def": "CREATE UNIQUE INDEX mapa_rede_elementos_codigo_key ON public.mapa_rede_elementos USING btree (codigo)"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_created_by_idx",
+      "def": "CREATE INDEX mapa_rede_elementos_created_by_idx ON public.mapa_rede_elementos USING btree (created_by)"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_local_idx",
+      "def": "CREATE INDEX mapa_rede_elementos_local_idx ON public.mapa_rede_elementos USING btree (local_id)"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_os_idx",
+      "def": "CREATE INDEX mapa_rede_elementos_os_idx ON public.mapa_rede_elementos USING btree (ordem_servico_id)"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_parent_idx",
+      "def": "CREATE INDEX mapa_rede_elementos_parent_idx ON public.mapa_rede_elementos USING btree (parent_id)"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_pkey",
+      "def": "CREATE UNIQUE INDEX mapa_rede_elementos_pkey ON public.mapa_rede_elementos USING btree (id)"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_qr_token_key",
+      "def": "CREATE UNIQUE INDEX mapa_rede_elementos_qr_token_key ON public.mapa_rede_elementos USING btree (qr_token)"
+    },
+    {
+      "nome": "public.mapa_rede_elementos_updated_by_idx",
+      "def": "CREATE INDEX mapa_rede_elementos_updated_by_idx ON public.mapa_rede_elementos USING btree (updated_by)"
+    },
+    {
+      "nome": "public.mapa_rede_ligacao_pontas_pkey",
+      "def": "CREATE UNIQUE INDEX mapa_rede_ligacao_pontas_pkey ON public.mapa_rede_ligacao_pontas USING btree (ligacao_id, porta_id)"
+    },
+    {
+      "nome": "public.mapa_rede_ligacao_pontas_porta_key",
+      "def": "CREATE UNIQUE INDEX mapa_rede_ligacao_pontas_porta_key ON public.mapa_rede_ligacao_pontas USING btree (porta_id, categoria)"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_cabo_idx",
+      "def": "CREATE INDEX mapa_rede_ligacoes_cabo_idx ON public.mapa_rede_ligacoes USING btree (cabo_id)"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_created_by_idx",
+      "def": "CREATE INDEX mapa_rede_ligacoes_created_by_idx ON public.mapa_rede_ligacoes USING btree (created_by)"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_os_idx",
+      "def": "CREATE INDEX mapa_rede_ligacoes_os_idx ON public.mapa_rede_ligacoes USING btree (ordem_servico_id)"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_pkey",
+      "def": "CREATE UNIQUE INDEX mapa_rede_ligacoes_pkey ON public.mapa_rede_ligacoes USING btree (id)"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_porta_a_idx",
+      "def": "CREATE INDEX mapa_rede_ligacoes_porta_a_idx ON public.mapa_rede_ligacoes USING btree (porta_a_id)"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_porta_b_idx",
+      "def": "CREATE INDEX mapa_rede_ligacoes_porta_b_idx ON public.mapa_rede_ligacoes USING btree (porta_b_id)"
+    },
+    {
+      "nome": "public.mapa_rede_ligacoes_updated_by_idx",
+      "def": "CREATE INDEX mapa_rede_ligacoes_updated_by_idx ON public.mapa_rede_ligacoes USING btree (updated_by)"
+    },
+    {
+      "nome": "public.mapa_rede_locais_codigo_key",
+      "def": "CREATE UNIQUE INDEX mapa_rede_locais_codigo_key ON public.mapa_rede_locais USING btree (parent_id, codigo) NULLS NOT DISTINCT"
+    },
+    {
+      "nome": "public.mapa_rede_locais_created_by_idx",
+      "def": "CREATE INDEX mapa_rede_locais_created_by_idx ON public.mapa_rede_locais USING btree (created_by)"
+    },
+    {
+      "nome": "public.mapa_rede_locais_parent_idx",
+      "def": "CREATE INDEX mapa_rede_locais_parent_idx ON public.mapa_rede_locais USING btree (parent_id)"
+    },
+    {
+      "nome": "public.mapa_rede_locais_pkey",
+      "def": "CREATE UNIQUE INDEX mapa_rede_locais_pkey ON public.mapa_rede_locais USING btree (id)"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_destino_idx",
+      "def": "CREATE INDEX mapa_rede_medicoes_destino_idx ON public.mapa_rede_medicoes USING btree (porta_destino_id)"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_medido_por_idx",
+      "def": "CREATE INDEX mapa_rede_medicoes_medido_por_idx ON public.mapa_rede_medicoes USING btree (medido_por)"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_origem_idx",
+      "def": "CREATE INDEX mapa_rede_medicoes_origem_idx ON public.mapa_rede_medicoes USING btree (porta_origem_id)"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_os_idx",
+      "def": "CREATE INDEX mapa_rede_medicoes_os_idx ON public.mapa_rede_medicoes USING btree (ordem_servico_id)"
+    },
+    {
+      "nome": "public.mapa_rede_medicoes_pkey",
+      "def": "CREATE UNIQUE INDEX mapa_rede_medicoes_pkey ON public.mapa_rede_medicoes USING btree (id)"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico_criado_por_idx",
+      "def": "CREATE INDEX mapa_rede_ordens_servico_criado_por_idx ON public.mapa_rede_ordens_servico USING btree (criado_por)"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico_numero_key",
+      "def": "CREATE UNIQUE INDEX mapa_rede_ordens_servico_numero_key ON public.mapa_rede_ordens_servico USING btree (numero)"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico_pkey",
+      "def": "CREATE UNIQUE INDEX mapa_rede_ordens_servico_pkey ON public.mapa_rede_ordens_servico USING btree (id)"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico_responsavel_idx",
+      "def": "CREATE INDEX mapa_rede_ordens_servico_responsavel_idx ON public.mapa_rede_ordens_servico USING btree (responsavel_id)"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico_status_idx",
+      "def": "CREATE INDEX mapa_rede_ordens_servico_status_idx ON public.mapa_rede_ordens_servico USING btree (status, created_at DESC)"
+    },
+    {
+      "nome": "public.mapa_rede_ordens_servico_validado_por_idx",
+      "def": "CREATE INDEX mapa_rede_ordens_servico_validado_por_idx ON public.mapa_rede_ordens_servico USING btree (validado_por)"
+    },
+    {
+      "nome": "public.mapa_rede_portas_elemento_idx",
+      "def": "CREATE INDEX mapa_rede_portas_elemento_idx ON public.mapa_rede_portas USING btree (elemento_id)"
+    },
+    {
+      "nome": "public.mapa_rede_portas_numero_key",
+      "def": "CREATE UNIQUE INDEX mapa_rede_portas_numero_key ON public.mapa_rede_portas USING btree (elemento_id, lado, numero)"
+    },
+    {
+      "nome": "public.mapa_rede_portas_pkey",
+      "def": "CREATE UNIQUE INDEX mapa_rede_portas_pkey ON public.mapa_rede_portas USING btree (id)"
+    }
+  ],
+  "tipos": [
+    {
+      "nome": "mapa_rede_meio",
+      "valores": "cobre,fibra_sm,fibra_mm"
+    },
+    {
+      "nome": "mapa_rede_papel",
+      "valores": "admin,interno,instalador,leitor"
+    },
+    {
+      "nome": "mapa_rede_situacao",
+      "valores": "planejado,pendente_validacao,ativo,desativado"
+    },
+    {
+      "nome": "mapa_rede_status_os",
+      "valores": "aberta,em_execucao,aguardando_validacao,concluida,cancelada"
+    },
+    {
+      "nome": "mapa_rede_tipo_elemento",
+      "valores": "rack,patch_panel,dio,caixa_emenda,switch,roteador,conversor,access_point,tomada,outro"
+    },
+    {
+      "nome": "mapa_rede_tipo_ligacao",
+      "valores": "patch_cord,cabo,fusao,passagem_interna"
+    },
+    {
+      "nome": "mapa_rede_tipo_local",
+      "valores": "predio,andar,sala,area_externa"
+    }
+  ],
+  "papeis": [
+    {
+      "nome": "mapa_rede_api",
+      "super": false,
+      "bypass": false,
+      "login": false,
+      "herda": false
+    }
+  ],
+  "default_privileges": [],
+  "schemas": [
+    {
+      "nome": "mapa_rede",
+      "acl": "{postgres=UC/postgres,mapa_rede_api=U/postgres}"
+    }
+  ]
+}

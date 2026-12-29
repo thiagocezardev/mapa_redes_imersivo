@@ -1,0 +1,15 @@
+{
+  "name": "mapa-rede-database",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate": "node scripts/migrate.mjs",
+    "migrate:dry": "node scripts/migrate.mjs --dry-run",
+    "verify": "node scripts/migrate.mjs verify",
+    "expected": "node scripts/migrate.mjs expected",
+    "test": "node scripts/test-db.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
