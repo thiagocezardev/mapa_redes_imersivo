@@ -1,92 +1,119 @@
-# Mapa de Rede LCM
+# Mapa de Rede Imersivo
 
-Documentação física da rede corporativa: locais, racks, patch panels, DIOs, switches, tomadas, cabos, fusões e o caminho de cada ponto, com etiqueta QR em cada elemento, rastreio ponta a ponta, estimativa de perda óptica e um fluxo de ordem de serviço entre instaladores externos e a equipe interna.
+Aplicação para documentar, visualizar e explorar uma infraestrutura física de rede: locais, racks, patch panels, DIOs, switches, tomadas, cabos, fusões e o caminho de cada ponto.
 
+O projeto combina um app Flutter para Android, uma API NestJS e um banco PostgreSQL. A experiência é orientada por mapa, rastreio ponta a ponta, leitura de etiquetas QR, estimativa de perda óptica e controle do ciclo de vida das alterações.
+
+## Arquitetura
+
+```text
+App Flutter (Android) ── autenticação ──▶ API NestJS ──▶ PostgreSQL
+       │                                      │
+       └──── leitura de QR e rastreio ────────┘
 ```
-App Flutter (Android) ──login──▶ Supabase Auth
-        │
-        └──token──▶ API NestJS ──papel mapa_rede_lcm_api──▶ Postgres compartilhado
-```
 
-O app nunca acessa tabelas direto. A API usa um papel Postgres próprio, com privilégio mínimo, no modelo do Organograma (skill `supabase-compartilhado-sem-service-role`). A service role key não entra em nenhum ponto.
+O aplicativo não acessa o banco diretamente. A API concentra autenticação, autorização, validações, auditoria e regras de negócio, usando uma conexão com privilégios mínimos.
 
 ## Pastas
 
-| Pasta | O que tem |
+| Pasta | Conteúdo |
 |---|---|
-| `database/` | Migrations `0001_fundacao` e `0002_rede_fisica`, executor próprio (`migrate`, `--dry-run`, `verify`), estrutura esperada em `expected/`, SQL de inspeção somente leitura e testes |
-| `backend/` | API NestJS: autenticação por JWKS, permissões por perfil, CRUD, rastreio, impacto, perdas e OS |
-| `app/` | App Flutter focado em Android, no visual Checkpoint LCM |
+| `database/` | Migrações, executor, inspeções, catálogo, estrutura esperada e testes |
+| `backend/` | API NestJS, autenticação por JWKS, permissões, CRUD, rastreio e cálculo de perdas |
+| `app/` | Aplicação Flutter com navegação, busca, leitura de QR e mapa de rede |
 
-## Modelo
+## Modelo de dados
 
-- **Locais** em árvore: prédio → andar → sala (ou área externa).
-- **Elementos** dentro de um local, e opcionalmente dentro de outro elemento (painel no rack, com posição em U). Cada um tem um código de etiqueta (padrão TIA-606, ex.: `BL1-3-TI-RK01-PP01`) e um `qr_token` aleatório.
-- **Portas** por elemento, com lado (frente, traseira ou único), meio (cobre, fibra SM, fibra MM) e conector. Painéis e DIOs nascem com frente, traseira e a passagem interna entre elas.
-- **Ligações**: `patch_cord` e `cabo` (externas) e `fusao` e `passagem_interna` (internas). O banco garante no máximo uma externa e uma interna por porta, recusa cobre com fibra e SM com MM, e não deixa apagar porta com ligação.
-- **Cabos** agrupam as fibras de um mesmo cabo físico (ex.: backbone de 12 fibras).
-- **Ordens de serviço** com responsável e empresa executora.
-- **Medições** (power meter/OTDR) e **auditoria** somente inserção.
+- **Locais** organizados em árvore, como prédio, andar, sala ou área externa.
+- **Elementos** vinculados a um local e, opcionalmente, aninhados em outro elemento, como um painel dentro de um rack.
+- **Portas** com lado, meio físico e conector: cobre, fibra monomodo ou fibra multimodo.
+- **Ligações** entre portas, incluindo patch cords, cabos, fusões e passagens internas.
+- **Cabos** que agrupam as fibras de um mesmo trecho físico.
+- **Ordens de serviço** com fluxo de criação, execução, validação e cancelamento.
+- **Medições** de perda óptica e registros de auditoria somente para inserção.
 
-## Perfis
+Cada elemento pode receber um código de etiqueta e um token QR aleatório para consulta e rastreio.
 
-| Perfil | Pode |
+## Perfis de acesso
+
+| Perfil | Permissões |
 |---|---|
-| `admin` | Tudo, inclusive liberar e revogar acesso |
-| `interno` | Cadastrar e alterar a rede, abrir e validar OS |
-| `instalador` | Cadastrar só dentro de uma OS atribuída a ele; tudo fica **pendente de validação**; não altera o que já foi validado |
-| `leitor` | Consultar, ler QR, rastrear |
+| `admin` | Gerenciar dados e acessos |
+| `interno` | Cadastrar e alterar a rede, abrir e validar ordens |
+| `instalador` | Registrar itens dentro de uma ordem atribuída, sempre aguardando validação |
+| `leitor` | Consultar, ler QR e rastrear conexões |
 
-Fluxo da OS: `aberta → em_execucao → aguardando_validacao → concluida` (ou devolvida para `em_execucao`, ou `cancelada`, que desfaz os itens pendentes e libera as portas). Validar transforma tudo que estava pendente em ativo.
+O fluxo de uma ordem de serviço é:
 
-## Perda estimada
+```text
+aberta → em_execucao → aguardando_validacao → concluida
+```
 
-Valores máximos de referência da ANSI/TIA-568 (em `backend/src/rede/perdas.ts`): fibra MM 3,5 dB/km a 850 nm e 1,5 a 1300 nm; SM 1,0 dB/km em cabo interno e 0,5 em externo; 0,75 dB por par de conectores; 0,3 dB por fusão. Um trecho com `perda_medida_db` usa a medição no lugar da estimativa. Em cobre, o app mostra o comprimento e avisa acima de 90 m (enlace permanente) e 100 m (canal).
+Também é possível devolver a ordem para execução ou cancelá-la, desfazendo os itens ainda pendentes.
+
+## Cálculo de perda
+
+O sistema estima perdas ópticas usando parâmetros configuráveis de fibra, conectores e fusões. Quando existe uma medição real, o valor medido substitui a estimativa.
+
+Em enlaces de cobre, o aplicativo exibe o comprimento e sinaliza valores acima dos limites configurados para enlace permanente e canal.
 
 ## Rodar localmente
 
-**Banco (testes, Postgres local descartável):**
+### Banco de desenvolvimento
 
 ```bash
-cd database && npm install
+cd database
+npm install
 TEST_DATABASE_URL='postgresql://postgres@localhost:5432/postgres' npm test
 ```
 
-**API:**
+### API
 
 ```bash
-cd backend && npm install
-TEST_DATABASE_URL='postgresql://postgres@localhost:5432/postgres' npm test   # unitários + integração
-cp .env.example .env   # preencha
-npm run build && npm start
+cd backend
+npm install
+cp .env.example .env
+npm run build
+npm start
 ```
 
-**App:**
+Para executar os testes de integração:
+
+```bash
+TEST_DATABASE_URL='postgresql://postgres@localhost:5432/postgres' npm test
+```
+
+### App Flutter
 
 ```bash
 cd app
-bash scripts/preparar_android.sh          # gera android/ e aplica permissões (uma vez)
-cp config/dev.example.json config/dev.json   # preencha
+bash scripts/preparar_android.sh
+cp config/dev.example.json config/dev.json
 flutter run --dart-define-from-file=config/dev.json
 ```
 
-## Implantação no Supabase compartilhado
+Use somente URLs, tokens e credenciais locais nos arquivos de desenvolvimento. Não versionar arquivos `.env`, chaves ou tokens reais.
 
-1. Rode `database/inspecao/01_inspecao_somente_leitura.sql` no SQL Editor. Todas as contagens de colisão devem dar zero.
-2. Confirme no mapa do banco (`docs-banco/`) que o prefixo `mapa_rede_lcm` está livre.
-3. `DATABASE_MIGRATION_URL=... npm run migrate:dry` e depois `npm run migrate` (na pasta `database/`).
-4. Uma vez, no SQL Editor: `alter role mapa_rede_lcm_api login password '<senha-forte>';` e guarde a senha no gerenciador de segredos.
-5. Cadastre o primeiro admin: `insert into public.mapa_rede_lcm_authorized_users (email, nome, papel) values ('voce@lcm.com.br', 'Seu nome', 'admin');`
-6. `npm run verify` deve responder OK.
-7. Suba a API com a `DATABASE_URL` do `mapa_rede_lcm_api` no pooler 6543 e a CA.
-8. Depois, regenere o mapa do banco e registre o sistema `mapa_rede_lcm` na seção 2 da skill do mapa.
+## Migrações e verificação
 
-Nada é criado em `auth.*`, nada usa `on all tables` nem `default privileges`, e os testes provam por retrato antes e depois que nenhum objeto de outro sistema muda.
+O diretório `database/` possui comandos para executar migrações, simular alterações e verificar a estrutura:
 
-## Próximos passos sugeridos
+```bash
+npm run migrate:dry
+npm run migrate
+npm run verify
+```
 
-- Fotos por elemento e por OS (bucket privado próprio, sem usar os compartilhados).
-- Importação de laudos de certificação (Fluke LinkWare) e de traços OTDR.
-- Descoberta via SNMP/LLDP para comparar o que está documentado com o que o switch enxerga.
-- Impressão de etiquetas em lote (PDF ou impressora térmica).
-- Realidade aumentada no rack, usando a etiqueta como âncora.
+As migrações usam um namespace próprio para evitar colisões quando o projeto é executado em um banco que contém outros objetos.
+
+## Próximos passos
+
+- anexar fotos por elemento e por ordem de serviço;
+- importar laudos de certificação e traços OTDR;
+- comparar a documentação com descobertas via SNMP/LLDP;
+- imprimir etiquetas em lote;
+- explorar o rack com realidade aumentada usando a etiqueta como âncora.
+
+## Privacidade da demonstração
+
+Esta cópia não contém dados reais de rede, usuários, e-mails, credenciais, certificados ou conexões de produção. Os exemplos são destinados exclusivamente a testes locais e demonstrações técnicas.
